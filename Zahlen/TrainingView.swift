@@ -1,15 +1,21 @@
 import SwiftUI
 
 struct TrainingView: View {
-    @StateObject var viewModel: TrainingViewModel
+    @ObservedObject var viewModel: TrainingViewModel
+    @ObservedObject private var voiceRecognition: VoiceRecognitionService
     
     enum Field {
-        case words
         case digits
+        case spoken
     }
     @FocusState private var focusedField: Field?
     
     @Environment(\.dismiss) private var dismiss
+    
+    init(viewModel: TrainingViewModel, voiceRecognition: VoiceRecognitionService) {
+        self.viewModel = viewModel
+        self.voiceRecognition = voiceRecognition
+    }
     
     var body: some View {
         VStack(spacing: 24) {
@@ -27,41 +33,84 @@ struct TrainingView: View {
                 }
             } else {
                 
-                Button(action: {
-                    viewModel.repeatAudio()
-                }) {
-                    Image(systemName: "speaker.wave.2.fill")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 80, height: 80)
-                        .padding()
-                        .background(Circle().fill(Color.blue.opacity(0.1)))
+                if viewModel.direction == .hearing {
+                    Button(action: {
+                        viewModel.repeatAudio()
+                    }) {
+                        Image(systemName: "speaker.wave.2.fill")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 80, height: 80)
+                            .padding()
+                            .background(Circle().fill(Color.blue.opacity(0.1)))
+                    }
+                    .padding(.top, 40)
+                } else {
+                    if let prompt = viewModel.currentItem?.numericString {
+                        Text(prompt)
+                            .font(.system(size: 44, weight: .semibold, design: .rounded))
+                            .monospacedDigit()
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal)
+                            .padding(.top, 24)
+                        Text("Auf Deutsch antworten")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        Text("Ruhige Umgebung hilft. Erkennung läuft mit Apple-Server (Internet). Text unten kannst du korrigieren.")
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal)
+                    }
                 }
-                .padding(.top, 40)
                 
                 VStack(spacing: 16) {
-                    /*
-                    TextField("Zahl als Wort eingeben", text: $viewModel.userInput)
-                        .textFieldStyle(.roundedBorder)
-                        .focused($focusedField, equals: .words)
-                        .autocorrectionDisabled(true)
-                        .textInputAutocapitalization(.never)
-                        // Optional: keyboardType(.default) is standard for text
-                        .onSubmit {
-                            if !viewModel.userInput.trimmingCharacters(in: .whitespaces).isEmpty {
-                                viewModel.checkAnswer()
+                    if viewModel.direction == .speaking {
+                        VStack(spacing: 12) {
+                            Button {
+                                toggleRecording()
+                            } label: {
+                                Label(
+                                    voiceRecognition.isRecording ? "Aufnahme stoppen" : "Aufnahme starten",
+                                    systemImage: voiceRecognition.isRecording ? "stop.circle.fill" : "mic.circle.fill"
+                                )
+                                .font(.headline)
+                                .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(voiceRecognition.isRecording ? .red : .accentColor)
+                            .disabled(viewModel.resultState != .none)
+                            
+                            if let hint = voiceRecognition.statusMessage {
+                                Text(hint)
+                                    .font(.caption)
+                                    .foregroundStyle(.orange)
+                                   .multilineTextAlignment(.center)
+                            }
+                            
+                            if voiceRecognition.isRecording {
+                                Text("Zuhören…")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
                             }
                         }
                         .padding(.horizontal)
+                        
+                        TextField(
+                            "Erkanntes Deutsch bearbeiten oder tippen",
+                            text: $viewModel.userSpokenAnswer,
+                            axis: .vertical
+                        )
+                        .lineLimit(3...6)
+                        .textFieldStyle(.roundedBorder)
+                        .focused($focusedField, equals: .spoken)
+                        .autocorrectionDisabled(true)
+                        .textInputAutocapitalization(.never)
+                        .onSubmit { trySubmitSpeaking() }
+                        .padding(.horizontal)
                         .disabled(viewModel.resultState != .none)
-                        .onChange(of: viewModel.userInput) {
-                            // If user types here, prioritize it
-                            if !viewModel.userInput.isEmpty && viewModel.userDigitsInput.isEmpty {
-                                viewModel.inputPreference = .words
-                            }
-                        }
-                    */
-                    
+                    }
+            
                     TextField("Oder als Ziffern eingeben (z.B. 42)", text: $viewModel.userDigitsInput)
                         .textFieldStyle(.roundedBorder)
                         .focused($focusedField, equals: .digits)
@@ -76,7 +125,7 @@ struct TrainingView: View {
                         .padding(.horizontal)
                         .disabled(viewModel.resultState != .none)
                         .onChange(of: viewModel.userDigitsInput) {
-                            if !viewModel.userDigitsInput.isEmpty && viewModel.userInput.isEmpty {
+                            if !viewModel.userDigitsInput.isEmpty {
                                 viewModel.inputPreference = .digits
                             }
                         }
@@ -89,9 +138,9 @@ struct TrainingView: View {
                         Image(systemName: "checkmark.circle.fill")
                             .resizable()
                             .frame(width: 60, height: 60)
-                            .foregroundColor((viewModel.userInput.trimmingCharacters(in: .whitespaces).isEmpty && viewModel.userDigitsInput.trimmingCharacters(in: .whitespaces).isEmpty) ? .gray : .green)
+                            .foregroundColor(submitEnabled ? .green : .gray)
                     }
-                    .disabled(viewModel.userInput.trimmingCharacters(in: .whitespaces).isEmpty && viewModel.userDigitsInput.trimmingCharacters(in: .whitespaces).isEmpty)
+                    .disabled(!submitEnabled)
                 }
                 
                 if viewModel.resultState == .correct {
@@ -114,13 +163,13 @@ struct TrainingView: View {
                         
                         HStack(spacing: 20) {
                             Button("Wiederholen") {
-                                viewModel.userInput = ""
+                                voiceRecognition.stopRecording()
                                 viewModel.userDigitsInput = ""
+                                viewModel.userSpokenAnswer = ""
                                 viewModel.resultState = .none
                                 viewModel.repeatAudio()
-                                // Added slight delay to ensure UI updates before refocusing
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                                    focusedField = viewModel.inputPreference == .words ? .words : .digits
+                                    focusedField = focusAfterRepeat
                                 }
                             }
                             .buttonStyle(.bordered)
@@ -128,7 +177,7 @@ struct TrainingView: View {
                             Button("Weiter") {
                                 viewModel.advance()
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                                    focusedField = viewModel.inputPreference == .words ? .words : .digits
+                                    focusedField = focusAfterRepeat
                                 }
                             }
                             .buttonStyle(.borderedProminent)
@@ -153,11 +202,73 @@ struct TrainingView: View {
             }
         }
         .onAppear {
-            focusedField = viewModel.inputPreference == .words ? .words : .digits
+            focusedField = initialFocus
         }
         .onChange(of: viewModel.currentItem?.targetText) {
             if viewModel.resultState == .none {
-                focusedField = viewModel.inputPreference == .words ? .words : .digits
+                focusedField = initialFocus
+            }
+        }
+        .onChange(of: viewModel.currentItem?.numericString) {
+            voiceRecognition.stopRecording()
+        }
+        .onChange(of: viewModel.resultState) {
+            if viewModel.resultState != .none {
+                voiceRecognition.stopRecording()
+            }
+        }
+        .onChange(of: voiceRecognition.transcribedText) { _, new in
+            guard viewModel.direction == .speaking else { return }
+            viewModel.userSpokenAnswer = new
+        }
+        .onDisappear {
+            voiceRecognition.stopRecording()
+        }
+    }
+    
+    private var submitEnabled: Bool {
+        let digits = !viewModel.userDigitsInput.trimmingCharacters(in: .whitespaces).isEmpty
+        let spoken = !viewModel.userSpokenAnswer.trimmingCharacters(in: .whitespaces).isEmpty
+        if viewModel.direction == .speaking {
+            return spoken || digits
+        }
+        return digits
+    }
+    
+    private var initialFocus: Field {
+        if viewModel.direction == .speaking { return .spoken }
+        return .digits
+    }
+    
+    private var focusAfterRepeat: Field {
+        switch viewModel.inputPreference {
+        case .digits: return .digits
+        case .spoken: return .spoken
+        }
+    }
+    
+    private func trySubmitSpeaking() {
+        guard viewModel.direction == .speaking else { return }
+        if !viewModel.userSpokenAnswer.trimmingCharacters(in: .whitespaces).isEmpty
+            || !viewModel.userDigitsInput.trimmingCharacters(in: .whitespaces).isEmpty {
+            viewModel.checkAnswer()
+        }
+    }
+    
+    private func toggleRecording() {
+        if voiceRecognition.isRecording {
+            voiceRecognition.stopRecording()
+            return
+        }
+        viewModel.voiceRecognition.requestAuthorization { granted in
+            guard granted else { return }
+            do {
+                try viewModel.voiceRecognition.startRecording(sessionContext: VoiceRecognitionService.SessionContext(
+                    mode: viewModel.mode,
+                    item: viewModel.currentItem
+                ))
+            } catch {
+                // `VoiceRecognitionService` sets `statusMessage` for engine failures.
             }
         }
     }

@@ -25,6 +25,19 @@
 		6D09DAC32F6CA8A900D01322 /* ZahlenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D09DABD2F6CA8A900D01322 /* ZahlenApp.swift */; };
 		6D09DAC52F6CA8D200D01322 /* NumberToGermanConverterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D09DAC42F6CA8D200D01322 /* NumberToGermanConverterTests.swift */; };
 		6D10A0D42F74863C006B675A /* project_overview.md in Resources */ = {isa = PBXBuildFile; fileRef = 6D10A0D32F74863C006B675A /* project_overview.md */; };
+		6D30A0022FA0000100D01322 /* GermanAnswerMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D30A0012FA0000100D01322 /* GermanAnswerMatcher.swift */; };
+		6D30A0042FA0000100D01322 /* TrainingDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D30A0032FA0000100D01322 /* TrainingDirection.swift */; };
+		6D30A0062FA0000100D01322 /* GermanAnswerMatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D30A0052FA0000100D01322 /* GermanAnswerMatcherTests.swift */; };
+		6D40A0022FA1000100D01322 /* VoiceRecognitionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D40A0012FA1000100D01322 /* VoiceRecognitionService.swift */; };
+		6D40A0042FA1000100D01322 /* Speech.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6D40A0032FA1000100D01322 /* Speech.framework */; };
+		6D50A0022FA2000100D01322 /* GermanSpeechContextVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D50A0012FA2000100D01322 /* GermanSpeechContextVocabulary.swift */; };
+		6D60A0022FA3000100D01322 /* AnswerValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D60A0012FA3000100D01322 /* AnswerValidator.swift */; };
+		6D60A0042FA3000100D01322 /* TrainingDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D60A0032FA3000100D01322 /* TrainingDependencies.swift */; };
+		6D60A0062FA3000100D01322 /* AnswerValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D60A0052FA3000100D01322 /* AnswerValidatorTests.swift */; };
+		6D60A0082FA3000100D01322 /* TimeValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D60A0072FA3000100D01322 /* TimeValidationTests.swift */; };
+		6D60A00A2FA3000100D01322 /* TrainingViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D60A0092FA3000100D01322 /* TrainingViewModelTests.swift */; };
+		6D70A0022FA4000100D01322 /* AudioSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D70A0012FA4000100D01322 /* AudioSessionCoordinator.swift */; };
+		6D80A0022FA5000100D01322 /* NumberGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D80A0012FA5000100D01322 /* NumberGeneratorTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -66,6 +79,19 @@
 		6D09DABD2F6CA8A900D01322 /* ZahlenApp.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ZahlenApp.swift; sourceTree = "<group>"; };
 		6D09DAC42F6CA8D200D01322 /* NumberToGermanConverterTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NumberToGermanConverterTests.swift; sourceTree = "<group>"; };
 		6D10A0D32F74863C006B675A /* project_overview.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = project_overview.md; sourceTree = "<group>"; };
+		6D30A0012FA0000100D01322 /* GermanAnswerMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GermanAnswerMatcher.swift; sourceTree = "<group>"; };
+		6D30A0032FA0000100D01322 /* TrainingDirection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingDirection.swift; sourceTree = "<group>"; };
+		6D30A0052FA0000100D01322 /* GermanAnswerMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GermanAnswerMatcherTests.swift; sourceTree = "<group>"; };
+		6D40A0012FA1000100D01322 /* VoiceRecognitionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceRecognitionService.swift; sourceTree = "<group>"; };
+		6D40A0032FA1000100D01322 /* Speech.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Speech.framework; path = System/Library/Frameworks/Speech.framework; sourceTree = SDKROOT; };
+		6D50A0012FA2000100D01322 /* GermanSpeechContextVocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GermanSpeechContextVocabulary.swift; sourceTree = "<group>"; };
+		6D60A0012FA3000100D01322 /* AnswerValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerValidator.swift; sourceTree = "<group>"; };
+		6D60A0032FA3000100D01322 /* TrainingDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingDependencies.swift; sourceTree = "<group>"; };
+		6D60A0052FA3000100D01322 /* AnswerValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerValidatorTests.swift; sourceTree = "<group>"; };
+		6D60A0072FA3000100D01322 /* TimeValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeValidationTests.swift; sourceTree = "<group>"; };
+		6D60A0092FA3000100D01322 /* TrainingViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingViewModelTests.swift; sourceTree = "<group>"; };
+		6D70A0012FA4000100D01322 /* AudioSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionCoordinator.swift; sourceTree = "<group>"; };
+		6D80A0012FA5000100D01322 /* NumberGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberGeneratorTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -73,6 +99,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6D40A0042FA1000100D01322 /* Speech.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -126,8 +153,15 @@
 				6D09DABA2F6CA8A900D01322 /* SettingsManager.swift */,
 				6D09DABB2F6CA8A900D01322 /* SettingsView.swift */,
 				6D09DAB82F6CA8A900D01322 /* SpeechService.swift */,
+				6D70A0012FA4000100D01322 /* AudioSessionCoordinator.swift */,
+				6D40A0012FA1000100D01322 /* VoiceRecognitionService.swift */,
 				6D09DABC2F6CA8A900D01322 /* TrainingView.swift */,
 				6D09DAB92F6CA8A900D01322 /* TrainingViewModel.swift */,
+				6D60A0032FA3000100D01322 /* TrainingDependencies.swift */,
+				6D30A0032FA0000100D01322 /* TrainingDirection.swift */,
+				6D60A0012FA3000100D01322 /* AnswerValidator.swift */,
+				6D30A0012FA0000100D01322 /* GermanAnswerMatcher.swift */,
+				6D50A0012FA2000100D01322 /* GermanSpeechContextVocabulary.swift */,
 				6D09DABD2F6CA8A900D01322 /* ZahlenApp.swift */,
 				6D09DA8A2F6CA5D400D01322 /* Preview Content */,
 			);
@@ -145,7 +179,12 @@
 		6D09DA942F6CA5D400D01322 /* ZahlenTests */ = {
 			isa = PBXGroup;
 			children = (
+				6D60A0052FA3000100D01322 /* AnswerValidatorTests.swift */,
+				6D60A0072FA3000100D01322 /* TimeValidationTests.swift */,
+				6D60A0092FA3000100D01322 /* TrainingViewModelTests.swift */,
+				6D80A0012FA5000100D01322 /* NumberGeneratorTests.swift */,
 				6D09DAC42F6CA8D200D01322 /* NumberToGermanConverterTests.swift */,
+				6D30A0052FA0000100D01322 /* GermanAnswerMatcherTests.swift */,
 				6D09DA952F6CA5D400D01322 /* ZahlenTests.swift */,
 			);
 			path = ZahlenTests;
@@ -297,10 +336,17 @@
 				6D09DAC32F6CA8A900D01322 /* ZahlenApp.swift in Sources */,
 				6D09DAB12F6CA87300D01322 /* NumberGenerator.swift in Sources */,
 				6D09DAC22F6CA8A900D01322 /* TrainingView.swift in Sources */,
+				6D30A0042FA0000100D01322 /* TrainingDirection.swift in Sources */,
+				6D30A0022FA0000100D01322 /* GermanAnswerMatcher.swift in Sources */,
+				6D50A0022FA2000100D01322 /* GermanSpeechContextVocabulary.swift in Sources */,
+				6D60A0022FA3000100D01322 /* AnswerValidator.swift in Sources */,
+				6D70A0022FA4000100D01322 /* AudioSessionCoordinator.swift in Sources */,
+				6D60A0042FA3000100D01322 /* TrainingDependencies.swift in Sources */,
 				6D09DAB72F6CA89400D01322 /* NumberToGermanConverter.swift in Sources */,
 				6D09DAC02F6CA8A900D01322 /* SettingsManager.swift in Sources */,
 				6D09DAB32F6CA87300D01322 /* HomeView.swift in Sources */,
 				6D09DABE2F6CA8A900D01322 /* SpeechService.swift in Sources */,
+				6D40A0022FA1000100D01322 /* VoiceRecognitionService.swift in Sources */,
 				6D09DAC12F6CA8A900D01322 /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -309,7 +355,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6D60A0062FA3000100D01322 /* AnswerValidatorTests.swift in Sources */,
+				6D60A0082FA3000100D01322 /* TimeValidationTests.swift in Sources */,
+				6D60A00A2FA3000100D01322 /* TrainingViewModelTests.swift in Sources */,
+				6D80A0022FA5000100D01322 /* NumberGeneratorTests.swift in Sources */,
 				6D09DAC52F6CA8D200D01322 /* NumberToGermanConverterTests.swift in Sources */,
+				6D30A0062FA0000100D01322 /* GermanAnswerMatcherTests.swift in Sources */,
 				6D09DA962F6CA5D400D01322 /* ZahlenTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -469,6 +520,8 @@
 				DEVELOPMENT_TEAM = 4979SBQBYD;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Zum Erkennen Ihrer deutschen Antwort (Zahlen, Uhrzeit, Datum).";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Die App wandelt Ihre gesprochene Antwort in Text um und vergleicht sie mit der erwarteten deutschen Form.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -481,6 +534,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = nexans.Zahlen;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				INFOPLIST_KEY_CFBundleDisplayName = ZeitNum;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -498,6 +552,8 @@
 				DEVELOPMENT_TEAM = 4979SBQBYD;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Zum Erkennen Ihrer deutschen Antwort (Zahlen, Uhrzeit, Datum).";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Die App wandelt Ihre gesprochene Antwort in Text um und vergleicht sie mit der erwarteten deutschen Form.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -510,6 +566,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = nexans.Zahlen;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				INFOPLIST_KEY_CFBundleDisplayName = ZeitNum;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";

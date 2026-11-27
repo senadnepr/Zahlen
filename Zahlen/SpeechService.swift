@@ -1,11 +1,13 @@
 import Foundation
 import AVFoundation
 
-class SpeechService {
+class SpeechService: SpeechSynthesizing {
     static let shared = SpeechService()
     private let synthesizer = AVSpeechSynthesizer()
+    private let audioSessionCoordinator: AudioSessionCoordinating
     
-    private init() {
+    init(audioSessionCoordinator: AudioSessionCoordinating = AudioSessionCoordinator.shared) {
+        self.audioSessionCoordinator = audioSessionCoordinator
         // Prepare synthesizer
     }
     
@@ -13,6 +15,14 @@ class SpeechService {
         // Cancel any ongoing speech
         if synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
+        }
+        
+        // Explicitly set category back to playback before speaking to fix routing issues
+        // after VoiceRecognitionService disables .playAndRecord
+        do {
+            try audioSessionCoordinator.activatePlayback()
+        } catch {
+            print("SpeechService audio session error: \(error)")
         }
         
         let utterance = AVSpeechUtterance(string: text)

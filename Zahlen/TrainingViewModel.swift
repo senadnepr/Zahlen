@@ -9,18 +9,22 @@ enum ResultState {
 
 class TrainingViewModel: ObservableObject {
     @Published var currentItem: GeneratedItem?
-    @Published var userInput: String = ""
     @Published var userDigitsInput: String = ""
+    /// In `.speaking` mode: what the user said (later: speech recognition). For now type here to test matching.
+    @Published var userSpokenAnswer: String = ""
     @Published var resultState: ResultState = .none
     
     enum InputPreference {
-        case words
         case digits
+        case spoken
     }
-    @Published var inputPreference: InputPreference = .words
+    @Published var inputPreference: InputPreference = .digits
     
     let mode: NumberMode
-    private let generator = NumberGenerator()
+    let direction: TrainingDirection
+    let voiceRecognition: VoiceRecognizing
+    private let generator: NumberGenerating
+    private let speechService: SpeechSynthesizing
     let tasksPerSession: Int
     @Published var tasksCompleted = 0
     
@@ -28,9 +32,20 @@ class TrainingViewModel: ObservableObject {
         tasksCompleted >= tasksPerSession
     }
     
-    init(mode: NumberMode, tasksPerSession: Int) {
+    init(
+        mode: NumberMode,
+        tasksPerSession: Int,
+        direction: TrainingDirection = .hearing,
+        generator: NumberGenerating = NumberGenerator(),
+        speechService: SpeechSynthesizing = SpeechService.shared,
+        voiceRecognition: VoiceRecognizing = VoiceRecognitionService()
+    ) {
         self.mode = mode
         self.tasksPerSession = tasksPerSession
+        self.direction = direction
+        self.generator = generator
+        self.speechService = speechService
+        self.voiceRecognition = voiceRecognition
         generateNext()
     }
     
@@ -38,53 +53,43 @@ class TrainingViewModel: ObservableObject {
         if isSessionComplete {
             return
         }
-        userInput = ""
         userDigitsInput = ""
+        userSpokenAnswer = ""
         resultState = .none
+        voiceRecognition.stopRecording()
         currentItem = generator.generate(for: mode)
-        speak()
+        if direction == .hearing {
+            speak()
+        }
     }
     
     func speak() {
         guard let germanText = currentItem?.targetText else { return }
-        SpeechService.shared.speak(germanText)
+        speechService.speak(germanText)
     }
     
     func checkAnswer() {
         guard let currentItem = currentItem else { return }
         
-        let cleanedWords = userInput.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        let cleanTarget = currentItem.targetText.lowercased()
+        let validation = AnswerValidator.validate(
+            item: currentItem,
+            answer: UserAnswer(
+                digits: userDigitsInput,
+                spoken: userSpokenAnswer,
+                direction: direction
+            )
+        )
         
-        let cleanedDigits = userDigitsInput.trimmingCharacters(in: .whitespacesAndNewlines)
-        let targetDigits = currentItem.numericString
-        
-        var isCorrect = false
-        
-        if !cleanedWords.isEmpty {
-            inputPreference = .words
-            if cleanedWords == cleanTarget {
-                isCorrect = true
-            }
-        } else if !cleanedDigits.isEmpty {
-            inputPreference = .digits
-            
-            // Check if exact match first
-            if cleanedDigits == targetDigits {
-                isCorrect = true
-            } else if cleanedDigits.contains(":") && targetDigits.contains(":") {
-                // Time parser validation
-                if let uParts = parseTime(cleanedDigits), let tParts = parseTime(targetDigits) {
-                    if uParts.minute == tParts.minute {
-                        if (uParts.hour % 12) == (tParts.hour % 12) {
-                            isCorrect = true
-                        }
-                    }
-                }
+        if let answerKind = validation.answerKind {
+            switch answerKind {
+            case .digits:
+                inputPreference = .digits
+            case .spoken:
+                inputPreference = .spoken
             }
         }
         
-        if isCorrect {
+        if validation.isCorrect {
             resultState = .correct
             tasksCompleted += 1
             triggerHaptic(success: true)
@@ -99,16 +104,9 @@ class TrainingViewModel: ObservableObject {
         }
     }
     
-    // Helper to decompose time strings like "7:45", "07:45", "19:45"
-    private func parseTime(_ timeStr: String) -> (hour: Int, minute: Int)? {
-        let parts = timeStr.trimmingCharacters(in: .whitespaces).components(separatedBy: ":")
-        guard parts.count == 2,
-              let h = Int(parts[0]),
-              let m = Int(parts[1]) else { return nil }
-        return (h, m)
-    }
-    
     func repeatAudio() {
+        guard direction == .hearing else { return }
+        voiceRecognition.stopRecording()
         speak()
     }
     
