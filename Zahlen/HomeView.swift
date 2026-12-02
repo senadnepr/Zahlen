@@ -6,11 +6,25 @@ struct HomeView: View {
     
     var body: some View {
         NavigationStack {
-            List(modes) { mode in
-                NavigationLink(value: mode) {
-                    Text(mode.rawValue)
-                        .font(.headline)
-                        .padding(.vertical, 8)
+            List {
+                Section {
+                    ForEach(modes) { mode in
+                        NavigationLink(value: mode) {
+                            Text(mode.rawValue)
+                                .font(.headline)
+                                .padding(.vertical, 8)
+                        }
+                    }
+                }
+                
+                Section {
+                    NavigationLink {
+                        WortinselnView()
+                    } label: {
+                        Text("Wortinseln")
+                            .font(.headline)
+                            .padding(.vertical, 8)
+                    }
                 }
             }
             .navigationTitle("Zahlen")

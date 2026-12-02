@@ -21,6 +21,12 @@ struct SettingsView: View {
                 }
                 .pickerStyle(.segmented)
             }
+            
+            Section(header: Text("Wortinseln")) {
+                Stepper(value: $settings.wortinselSpeechPauseSeconds, in: 0.5...5.0, step: 0.5) {
+                    Text("Pause: \(settings.wortinselSpeechPauseSeconds, specifier: "%.1f") s")
+                }
+            }
         }
         .navigationTitle("Einstellungen")
     }
